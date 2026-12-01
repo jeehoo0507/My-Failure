@@ -297,6 +297,11 @@
 ### 7.6 그림
 - `artifacts/figures/cause_formation.png` (13:34 대화): 왼쪽 CIFAR seed 0 학생 정확도 − KD를 epoch별로(이득이 epoch 12~20에 생기고 유지), 오른쪽 성분 교체 효과와 CI.
 
+![이득이 생기는 시점과 성분별 기여 (CIFAR-100, seed 0)](../figures/12_cause_formation.png)
+
+  - 왼쪽: noise teacher(빨강), 정답 확률만 교체(SWAP-T, 파랑), 비정답 모양만 교체(SWAP-NT, 회색), 전역 온도(TH, 노랑)의 epoch별 학생 정확도 − KD(pp). 주황 띠 = 이득이 생기는 구간(epoch 12~20). TH는 0 근처, SWAP-NT는 작고, SWAP-T가 noise 이득의 약 절반.
+  - 오른쪽: 두 번 forward 하는 clean 경로(SG-CLEAN) 대비 이득과 95% CI. 비정답 모양만 +0.15 (CI가 0 포함), 정답 확률만 +1.04 [0.30, 1.78], 둘 다(noise teacher) +2.04 [1.28, 2.80].
+
 ---
 
 ## 8. ImageNet-100 충실도 시험 (Exp14) 결과 (11-27 15:21 ~ 21:00, 11-28 11:00)

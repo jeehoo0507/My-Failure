@@ -61,6 +61,12 @@
   - 같은 비교가 지표에 따라 다른 값으로 남은 곳: Exp5 KD−CE 2.29(last-3) vs +2.36(짝지은 최종), DKD-M50 +0.65(최종) vs +0.35(last-3) 등.
   - 13의 T1 계획은 100 epoch + 전체 KD 조건이었으나 실제로는 50 epoch, 전체 KD 없음, epoch 15~20에서 취소. 하위 에이전트(GPT)가 인용한 논문 대부분은 본문 미확인.
 
+## 그림
+
+- `figures/12_cause_formation.png`: OpenResearch 프로젝트에서 만든 유일한 그림 파일 (12번 6절에 해석과 함께 넣음). 나머지 결과는 모두 표와 숫자로만 남아 있다.
+- 올리지 않은 것: `literature/xiao-backgrounds-fig1.png`는 선행 논문(Xiao et al., 배경 의존성 연구)의 그림이라 저작권 때문에 올리지 않음. 실험 결과 대화형 차트 `interp/orx-chart.html`은 데이터가 비어 있는 틀이라 올리지 않음.
+- 9~11월 다른 레포의 그림(PNG, SVG, PDF)은 아래 "읽지 않은 것"에 적은 대로 이 레포에 없다.
+
 ## 읽지 않은 것
 
 - 그림(PNG, SVG, PDF), 이미지별 `*.csv.gz`, 대부분의 소스 코드(설정 확인용으로만 훑음), 실행별 `history.json`·로그·stdout.
