@@ -20,6 +20,7 @@
 | `raw/07_corrected_distillation.md` | 11-13 ~ 11-16 | 같은 브랜치 `harness/twophase.py`, `corrected/`, `analysis/masked_teacher_dissection.py`, 직접 읽은 선행연구 | 70줄 |
 | `raw/08_quick_colab_and_same_view.md` | 11-16 ~ 11-17 | 같은 브랜치 `quick/`, Claude 메모리 기록 | 95줄 |
 | `raw/09_process_and_collaboration.md` | 전체 | 대화 기록, 메모리 | 44줄 |
+| `raw/10_local_only_records.md` | 10-04, 11-18 | GitHub에 없는 로컬 폴더: 서베이 통제 실험 첫 설계(`aimlab`, 커밋 없음), TrustMask 그림 프롬프트(`aim lab test 4/output`) | 약 80줄 |
 
 03과 04b는 겹치는 부분이 있다(같은 가설을 PROGRESS와 PROPOSALS 양쪽에서 기록). 03은 진행·결과 흐름, 04b는 가설 등록 내용과 분석·실행 집계가 중심이다.
 
