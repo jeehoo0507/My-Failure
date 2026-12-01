@@ -71,7 +71,7 @@
 
 - `figures/12_cause_formation.png`: OpenResearch 프로젝트에서 만든 유일한 그림 파일 (12번 6절에 해석과 함께 넣음). 나머지 결과는 모두 표와 숫자로만 남아 있다.
 - 올리지 않은 것: `literature/xiao-backgrounds-fig1.png`는 선행 논문(Xiao et al., 배경 의존성 연구)의 그림이라 저작권 때문에 올리지 않음. 실험 결과 대화형 차트 `interp/orx-chart.html`은 데이터가 비어 있는 틀이라 올리지 않음.
-- 9~11월 다른 레포의 그림(PNG, SVG, PDF)은 아래 "읽지 않은 것"에 적은 대로 이 레포에 없다.
+- 9~11월 다른 레포와 로컬 폴더의 그림·발표 파일 418개는 `figures/` 아래 레포별 폴더에 있다. 원래 위치는 `figures/INDEX.md`. 내용을 읽고 원자료 글에 반영하지는 않았다.
 
 ## 읽지 않은 것
 
