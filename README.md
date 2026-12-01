@@ -24,6 +24,7 @@
 | `raw/11_openresearch_setup_to_noise_teacher.md` | 11-24 ~ 11-27 01:30 | OpenResearch 프로젝트 "upgrade MaskedKD": 실험 노드 Exp0~Exp13(75개), 대화 기록, 결과 문서(exp5/exp7/exp8), 코드 브랜치 | 721줄 |
 | `raw/12_openresearch_anatomy.md` | 11-27 01:30 ~ 11-28 23:00 | 같은 프로젝트: Exp14~Exp28(76개 노드, 서버 큐로 실행), 학습 없는 probe 1~17, 사전등록 B~H, 서버 결과 백업 | 911줄 |
 | `raw/13_openresearch_direction_search.md` | 11-28 23:00 ~ 12-01 | 같은 프로젝트: VFM 파일럿, 편향/분산 방향, 해석가능성 probe I1, 사수 피드백, 연속 학습·OOD·보정·연속 분할·캐시 attribution(T1), 모의 심사 | 770줄 |
+| `raw/14_openresearch_high_project.md` | 11-29 ~ 12-01 | 별도 OpenResearch 프로젝트 "high": 실험 노드 76개(노드 설명, run 로그), 하위 에이전트 보고서, Claude 메모리. 가린 teacher(CIFAR-100 10%, ViT-B → ViT-Ti), PyCIL iCaRL, Mammoth DER++, ECD, SAMerging, 해석가능성 token 선택 | 297줄 |
 
 | 폴더 | 내용 |
 |---|---|
@@ -45,6 +46,8 @@
 8. **OpenResearch 1: 11-24 ~ 27 (11):** 새 하네스(DeiT-S → DeiT-Ti 로짓 KD, 캐시·GPU 증강·토큰 드롭 forward). ImageNet-100 30 epoch에서 KD 이득 자체가 작아(+1.1) CIFAR-100으로 옮김. CIFAR 게이트 통과(KD − CE +4.23). MaskedKD 50% 61.28 > KD 59.99(seed 4개 +1.22). teacher 연산 40% 이하는 어떤 방법도 이득을 못 지킴. teacher 입력 Gaussian noise 0.5가 최고(62.22), 온도 대조군은 KD와 같음. 대조군 대부분이 LM 쪽 선행연구 2611.11598에 이미 있음.
 9. **OpenResearch 2: 11-27 ~ 28 (12):** "teacher 정확도는 떨어지는데 학생은 오른다"를 해부. 정답 확률 성분이 이득의 약 절반, DKD와 마스킹/노이즈 이득은 거의 더해짐(65.03). 방법 후보(DSC, 적응형 마스킹, 스케줄, 클래스 이동)는 모두 61.0~61.5에서 멈춤. 안 본 데이터 teacher(OOF)가 +0.99. mixup/cutmix에서 마스킹 이득이 사라짐(65.07 대 65.25) → 결론은 정규화 효과.
 10. **OpenResearch 3: 11-28 ~ 12-01 (13):** 3일 동안 방향이 여덟 번 바뀜. VFM 특징 증류 파일럿(순위 = 목표 충실도 순위), view-marginal/편향·분산 정리(출력 쪽 선행연구 2503.16870 있음), 랩 과제로 재정렬, 해석가능성 probe(25% 이하에서 Chefer 등이 teacher를 훨씬 잘 보존). 사수 피드백(정규화는 기여 아님 / 안 해본 세팅 / 기존 논문 세팅 그대로) 뒤 연속 학습 게이트 실패, OOD 강건성 전달 없음(보정만 나빠지고 온도로 복구), 연속 분할 H1 기각. 캐시한 Chefer 맵이 12.5%에서 teacher 정확도 55.1(무작위 23.2)을 지켰지만, 학생 학습(T1)에서는 epoch 20까지 MaskedKD와 차이 없음(52.1 대 53.4) → 사용자 지시로 중단.
+
+11. **OpenResearch 프로젝트 "high": 11-29 ~ 12-01 (14):** 13과 같은 시기의 별도 프로젝트. CIFAR-100 10%(ViT-B → ViT-Ti scratch)에서 random 25% 마스킹이 +1.85(label smoothing teacher) / +2.08(no LS teacher), 학생 attention 선택 = random 선택, softening·held-out view 가설 기각. 사수 피드백 뒤 기존 설정을 그대로 쓴 연속 학습(PyCIL iCaRL 65.50/49.34 재현, exemplar target 수리 전부 실패), DER++ view 정렬(buffer 200/500/2000에서 −7.0/−5.7/−1.1, 예측과 반대), evidence-conditioned distillation(효과 없음), SAMerging 재현(공개 설정 81.81 = 논문 부록, 본문 87.1과 불일치)으로 옮겼다가 랩 방향으로 복귀. 같은 teacher 정확도에서 경쟁 class 근거로 고르면 teacher의 경쟁 class 순위가 가장 잘 보존되지만(probe), 학생은 random 대비 +0.37(기준 +0.8 미달). 정답 근거 선택은 random보다 −0.78(seed 3개 모두). 사용자 판단으로 중단.
 
 ## 보고서에 쓰기 전에 확인할 것
 
