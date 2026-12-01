@@ -25,6 +25,12 @@
 | `raw/12_openresearch_anatomy.md` | 11-27 01:30 ~ 11-28 23:00 | 같은 프로젝트: Exp14~Exp28(76개 노드, 서버 큐로 실행), 학습 없는 probe 1~17, 사전등록 B~H, 서버 결과 백업 | 911줄 |
 | `raw/13_openresearch_direction_search.md` | 11-28 23:00 ~ 12-01 | 같은 프로젝트: VFM 파일럿, 편향/분산 방향, 해석가능성 probe I1, 사수 피드백, 연속 학습·OOD·보정·연속 분할·캐시 attribution(T1), 모의 심사 | 770줄 |
 
+| 폴더 | 내용 |
+|---|---|
+| `figures/` | 모든 MaskedKD 관련 레포와 로컬 폴더의 그림·발표 파일 418개(168MB, 680개 중 같은 내용 262개 제외). `figures/INDEX.md`에 파일마다 원래 레포·브랜치·경로와 같은 파일이 있던 다른 위치를 적었다. `loop_figs_1104/`는 11-04 루프 발표 그림과 생성 스크립트. paper 레포의 다른 저자 논문 PDF 62개는 저작권 때문에 제외. |
+| `claude_memory/` | Claude 메모리 중 MaskedKD 관련 2개를 그대로 복사. Imagewoof 숫자의 유일한 출처. |
+| `docs/` | 레포 밖 `~/R2E/`에만 있던 11-04 계획·발표 원고와 서지컬 계획 초안. |
+
 03과 04b는 겹치는 부분이 있다(같은 가설을 PROGRESS와 PROPOSALS 양쪽에서 기록). 03은 진행·결과 흐름, 04b는 가설 등록 내용과 분석·실행 집계가 중심이다.
 
 ## 큰 흐름 (원자료 기준, 정리 전)
@@ -42,7 +48,7 @@
 
 ## 보고서에 쓰기 전에 확인할 것
 
-- **원본이 레포에 없는 숫자:** 08의 Imagenette·Imagewoof 학습 결과(sv25 66.79 등)는 어느 레포에도 결과 파일이 없고 Claude 메모리에만 있다. 서버 `~/night_out`, `quick_corrected_out`, Colab 출력으로 다시 확인해야 한다.
+- **원본이 레포에 없는 숫자:** 08의 Imagenette·Imagewoof 학습 결과(sv25 66.79 등)는 어느 레포에도 결과 파일이 없고 Claude 메모리(`claude_memory/maskedkd-loop-project.md`)에만 있다. 서버 `~/night_out`, `quick_corrected_out`, Colab 출력으로 다시 확인해야 한다.
 - **결과가 없는 계획:** 11-17에 계획한 same-view 대조군(mkd25_aug, mkd50, sv25_cross, masksub25, mkd25_msub, imagenet20, ce_aug25, sv35/sv50/mkd15, sv25_rand, sv25_both, swap, DeiT-B teacher, τ1) 결과 기록 없음. 서지컬 CIFAR seed 2·3과 CelebA 최종 결과, `corrected/` 하네스 그리드 실행 여부도 기록 없음.
 - **하위 에이전트가 만든 표:** 03의 2.2~2.8절과 부록 B, 04b의 대부분은 여러 하위 에이전트가 나눠 읽고 합친 것이다. 표본 대조는 했지만 모든 숫자를 줄 단위로 재확인하지는 않았다. 보고서에 넣을 숫자는 인용된 줄을 한 번 더 확인할 것. 03 부록 C는 원본 노트를 붙인 것이라 중복과 영어·한국어 혼용이 있다.
 - **원자료 안의 불일치 (발견된 것):**
@@ -69,7 +75,7 @@
 
 ## 읽지 않은 것
 
-- 그림(PNG, SVG, PDF), 이미지별 `*.csv.gz`, 대부분의 소스 코드(설정 확인용으로만 훑음), 실행별 `history.json`·로그·stdout.
+- 그림은 `figures/`에 모두 올렸지만 내용을 읽고 원자료 글에 반영하지는 않았다. 이미지별 `*.csv.gz`, 대부분의 소스 코드(설정 확인용으로만 훑음), 실행별 `history.json`·로그·stdout.
 - 01: aim-lab-test-2 삭제 방법 문서 3개 일부, aim-lab-test-3의 screen 외 설정, kshs의 epochs/mask_validation/per_class CSV.
 - 02: aim-lab-test-4 문서 일부(RANDOM_ANNEAL, FULL_TO_MASKED_PILOT, STAGE1B_RUNBOOK 전체).
 - 05: 문헌 PDF 62개, 축별 읽기 노트, 세부 감사 파일, 분류표·체크리스트 초안의 논문별 행.
